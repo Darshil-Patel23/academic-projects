@@ -1,0 +1,122 @@
+{% extends 'quiz/base.html' %}
+{% block title %}My Profile — QuizMaster Pro{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <div class="page-header">
+    <div class="section-label">Dashboard</div>
+    <h1 class="section-title">My Profile</h1>
+  </div>
+
+  <!-- Profile Header Card -->
+  <div class="profile-header">
+    <div class="profile-avatar">{{ user.username|first|upper }}</div>
+    <div>
+      <h2 style="font-size:1.5rem;margin-bottom:0.25rem;">
+        {{ user.get_full_name|default:user.username }}
+      </h2>
+      <p style="color:var(--text-muted);font-size:0.9rem;">@{{ user.username }}</p>
+      {% if user.email %}
+      <p style="color:var(--text-muted);font-size:0.85rem;margin-top:0.25rem;">✉ {{ user.email }}</p>
+      {% endif %}
+      <p style="color:var(--text-muted);font-size:0.8rem;margin-top:0.35rem;">
+        Member since {{ user.date_joined|date:"F Y" }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="profile-stats">
+    <div class="info-box">
+      <div class="info-icon">📝</div>
+      <div class="info-value">{{ profile.total_quizzes_taken }}</div>
+      <div class="info-label">Quizzes Taken</div>
+    </div>
+    <div class="info-box">
+      <div class="info-icon">📊</div>
+      <div class="info-value">{{ profile.get_avg_score }}%</div>
+      <div class="info-label">Avg Score</div>
+    </div>
+    <div class="info-box">
+      <div class="info-icon">✅</div>
+      <div class="info-value">
+        {% with passed=user_results|length %}
+        {% for r in user_results %}{% if r.passed %}{{ forloop.counter0|add:1 }}{% endif %}{% endfor %}
+        {% endwith %}
+        —
+      </div>
+      <div class="info-label">Quizzes Passed</div>
+    </div>
+    <div class="info-box">
+      <div class="info-icon">🏆</div>
+      <div class="info-value">
+        {% if profile.get_avg_score >= 90 %}A+
+        {% elif profile.get_avg_score >= 80 %}A
+        {% elif profile.get_avg_score >= 70 %}B
+        {% elif profile.get_avg_score >= 60 %}C
+        {% else %}—{% endif %}
+      </div>
+      <div class="info-label">Overall Grade</div>
+    </div>
+  </div>
+
+  <!-- Quiz History -->
+  <div>
+    <div class="flex-between" style="margin-bottom:1.25rem;">
+      <h2 style="font-size:1.2rem;">📜 Quiz History</h2>
+      <a href="{% url 'quiz_list' %}" class="btn btn-primary btn-sm">+ Take New Quiz</a>
+    </div>
+
+    {% if user_results %}
+    <div style="display:flex;flex-direction:column;gap:0.75rem;">
+      {% for result in user_results %}
+      <div class="card card-hover" style="padding:1.25rem 1.5rem;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+          <div style="flex:1;min-width:200px;">
+            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.2rem;">
+              {{ result.quiz.title }}
+            </div>
+            <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+              <span style="font-size:0.75rem;color:var(--text-muted);">
+                {{ result.quiz.category.icon }} {{ result.quiz.category.name }}
+              </span>
+              <span style="font-size:0.75rem;color:var(--text-muted);">
+                📅 {{ result.completed_at|date:"M d, Y" }}
+              </span>
+              <span style="font-size:0.75rem;color:var(--text-muted);">
+                ⏱ {{ result.format_time }}
+              </span>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem;flex-shrink:0;">
+            <div style="text-align:center;">
+              <div style="font-size:1.3rem;font-weight:800;font-family:'Syne',sans-serif;color:{{ result.get_grade_color }};">
+                {{ result.score_percentage }}%
+              </div>
+              <div style="font-size:0.7rem;color:var(--text-muted);">
+                {{ result.score }}/{{ result.total_questions }}
+              </div>
+            </div>
+            <span class="score-pill {% if result.passed %}score-pass{% else %}score-fail{% endif %}">
+              {% if result.passed %}PASS{% else %}FAIL{% endif %}
+            </span>
+            <a href="{% url 'quiz_result' result.id %}" class="btn btn-ghost btn-sm">Review</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">📝</div>
+      <h3 style="margin-bottom:0.5rem;">No quizzes taken yet</h3>
+      <p>Start your first quiz to see your results here.</p>
+      <a href="{% url 'quiz_list' %}" class="btn btn-primary mt-3">Browse Quizzes →</a>
+    </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

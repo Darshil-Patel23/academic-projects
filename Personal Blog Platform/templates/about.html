@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="about">
+    <h1 class="page-title">About this blog</h1>
+    <dl class="meta-list">
+        <div class="meta-row"><dt>Author</dt><dd>{{ blog_author }}</dd></div>
+        <div class="meta-row"><dt>Title</dt><dd>{{ blog_title }}</dd></div>
+        <div class="meta-row"><dt>Started</dt><dd>{{ date }}</dd></div>
+        <div class="meta-row"><dt>Title (uppercase filter)</dt><dd>{{ blog_title|upper }}</dd></div>
+        <div class="meta-row"><dt>Formatted date</dt><dd>{{ date|date:"D, d M Y" }}</dd></div>
+    </dl>
+</section>
+
+{% endblock %}

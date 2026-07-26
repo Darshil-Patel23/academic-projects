@@ -1,0 +1,102 @@
+{% extends 'quiz/base.html' %}
+{% block title %}Your Result — QuizMaster Pro{% endblock %}
+
+{% block content %}
+<div class="container-sm">
+
+  <!-- Score Hero -->
+  <div class="result-hero">
+    <div class="result-score-circle {% if result.passed %}pass{% else %}fail{% endif %}">
+      <div class="result-percentage animated-score" data-score="{{ result.score_percentage }}">
+        {{ result.score_percentage }}%
+      </div>
+      <div class="result-grade" style="color:{{ result.get_grade_color }};">
+        Grade {{ result.get_grade }}
+      </div>
+    </div>
+
+    {% if result.passed %}
+    <h1 class="result-title">🎉 Congratulations!</h1>
+    <p class="result-subtitle">You passed <strong>{{ result.quiz.title }}</strong> with flying colors!</p>
+    {% else %}
+    <h1 class="result-title">💪 Keep Practicing!</h1>
+    <p class="result-subtitle">You didn't pass this time, but every attempt makes you better!</p>
+    {% endif %}
+  </div>
+
+  <!-- Stat Cards -->
+  <div class="result-stats">
+    <div class="result-stat-card">
+      <div class="rs-icon">✅</div>
+      <div class="rs-value" style="color:#10b981;">{{ result.score }}</div>
+      <div class="rs-label">Correct Answers</div>
+    </div>
+    <div class="result-stat-card">
+      <div class="rs-icon">❌</div>
+      <div class="rs-value" style="color:#ef4444;">{{ result.total_questions|add:"-"|add:result.score }}</div>
+      <div class="rs-label">Wrong Answers</div>
+    </div>
+    <div class="result-stat-card">
+      <div class="rs-icon">📊</div>
+      <div class="rs-value">{{ result.total_questions }}</div>
+      <div class="rs-label">Total Questions</div>
+    </div>
+    <div class="result-stat-card">
+      <div class="rs-icon">⏱</div>
+      <div class="rs-value">{{ result.format_time }}</div>
+      <div class="rs-label">Time Taken</div>
+    </div>
+    <div class="result-stat-card">
+      <div class="rs-icon">🎯</div>
+      <div class="rs-value" style="color:{% if result.passed %}#10b981{% else %}#ef4444{% endif %};">
+        {% if result.passed %}PASS{% else %}FAIL{% endif %}
+      </div>
+      <div class="rs-label">Status</div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem;">
+    <a href="{% url 'take_quiz' result.quiz.id %}" class="btn btn-primary btn-lg">🔄 Try Again</a>
+    <a href="{% url 'quiz_list' %}" class="btn btn-outline btn-lg">📚 More Quizzes</a>
+    <a href="{% url 'leaderboard' %}" class="btn btn-ghost btn-lg">🏆 Leaderboard</a>
+  </div>
+
+  <!-- Answers Review -->
+  <div class="answers-review">
+    <h2 style="font-size:1.3rem;margin-bottom:1.25rem;">📋 Answer Review</h2>
+
+    {% for q_id, answer in answers.items %}
+    <div class="answer-item {% if answer.is_correct %}correct{% elif not answer.chosen_id %}unanswered{% else %}wrong{% endif %}">
+      <div class="answer-q">
+        {% if answer.is_correct %}✅{% elif not answer.chosen_id %}⭕{% else %}❌{% endif %}
+        {{ forloop.counter }}. {{ answer.question_text }}
+      </div>
+
+      <div class="answer-chosen" style="color:{% if answer.is_correct %}#10b981{% elif not answer.chosen_id %}var(--text-muted){% else %}#ef4444{% endif %};">
+        Your answer: <strong>{{ answer.chosen_text|default:"Not answered" }}</strong>
+      </div>
+
+      {% if not answer.is_correct %}
+      <div class="answer-correct">
+        ✓ Correct answer: <strong>{{ answer.correct_text }}</strong>
+      </div>
+      {% endif %}
+
+      {% if answer.explanation %}
+      <div class="answer-explanation">
+        💡 {{ answer.explanation }}
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Bottom Actions -->
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border);">
+    <a href="{% url 'quiz_detail' result.quiz.id %}" class="btn btn-outline">← Back to Quiz</a>
+    <a href="{% url 'profile' %}" class="btn btn-ghost">👤 My Profile</a>
+  </div>
+
+</div>
+{% endblock %}

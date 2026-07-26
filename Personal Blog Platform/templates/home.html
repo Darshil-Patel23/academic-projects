@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero-editorial">
+    <p class="kicker">A personal journal</p>
+    <h1 class="display">{{ blog_title|default:"Notes, essays &amp; experiments" }}</h1>
+    <p class="lede">{{ tag_line|default:"Writing about code, learning and everything in between." }}</p>
+    <a class="link-arrow" href="/post_detail">Read the latest posts &rarr;</a>
+</section>
+
+{% endblock %}

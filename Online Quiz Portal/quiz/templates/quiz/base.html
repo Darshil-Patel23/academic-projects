@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}QuizMaster Pro{% endblock %}</title>
+  <meta name="description" content="QuizMaster Pro — The ultimate online quiz platform. Test your knowledge across science, history, tech, and more." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'quiz/css/style.css' %}" />
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="{% url 'home' %}" class="nav-brand">
+      <div class="brand-icon">🧠</div>
+      <div class="brand-text">Quiz<span>Master</span></div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}class="active"{% endif %}>Home</a></li>
+      <li><a href="{% url 'quiz_list' %}" {% if request.resolver_match.url_name == 'quiz_list' %}class="active"{% endif %}>Quizzes</a></li>
+      <li><a href="{% url 'leaderboard' %}" {% if request.resolver_match.url_name == 'leaderboard' %}class="active"{% endif %}>Leaderboard</a></li>
+      {% if user.is_authenticated %}
+      <li><a href="{% url 'profile' %}" {% if request.resolver_match.url_name == 'profile' %}class="active"{% endif %}>My Profile</a></li>
+      {% endif %}
+    </ul>
+
+    <div class="nav-auth">
+      {% if user.is_authenticated %}
+        <span style="color:var(--text-muted);font-size:0.85rem;margin-right:0.5rem;">👋 {{ user.username }}</span>
+        <a href="{% url 'logout' %}" class="btn btn-outline btn-sm">Logout</a>
+      {% else %}
+        <a href="{% url 'login' %}" class="btn btn-outline btn-sm">Login</a>
+        <a href="{% url 'register' %}" class="btn btn-primary btn-sm">Sign Up</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <!-- MESSAGES -->
+  {% if messages %}
+  <div class="container">
+    <div class="messages-container">
+      {% for message in messages %}
+      <div class="alert alert-{% if message.tags == 'error' %}error{% elif message.tags == 'success' %}success{% else %}info{% endif %}">
+        {% if message.tags == 'success' %}✅{% elif message.tags == 'error' %}❌{% else %}ℹ️{% endif %}
+        {{ message }}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- MAIN CONTENT -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">QuizMaster Pro</div>
+      <p>Challenge your mind. Expand your knowledge. Track your progress.</p>
+      <p style="margin-top:0.75rem;">
+        <a href="{% url 'quiz_list' %}">Browse Quizzes</a> &nbsp;·&nbsp;
+        <a href="{% url 'leaderboard' %}">Leaderboard</a> &nbsp;·&nbsp;
+        <a href="/admin/">Admin</a>
+      </p>
+      <p style="margin-top:1rem;font-size:0.75rem;opacity:0.5;">© 2024 QuizMaster Pro · Built with Django</p>
+    </div>
+  </footer>
+
+</div><!-- .page-wrapper -->
+
+<script src="{% static 'quiz/js/quiz.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,161 @@
+{% extends 'quiz/base.html' %}
+{% load static %}
+
+{% block title %}QuizMaster Pro — Challenge Your Mind{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        🚀 The Ultimate Quiz Platform
+      </div>
+      <h1 class="hero-title">
+        Test Your Mind.<br>
+        <span class="gradient-text">Master Any Topic.</span>
+      </h1>
+      <p class="hero-desc">
+        Explore hundreds of quizzes across science, history, technology, and more.
+        Compete on the leaderboard, track your progress, and prove your knowledge.
+      </p>
+      <div class="hero-actions">
+        <a href="{% url 'quiz_list' %}" class="btn btn-primary btn-lg">
+          🎯 Start Quizzing
+        </a>
+        {% if not user.is_authenticated %}
+        <a href="{% url 'register' %}" class="btn btn-outline btn-lg">
+          ✨ Join Free
+        </a>
+        {% else %}
+        <a href="{% url 'leaderboard' %}" class="btn btn-outline btn-lg">
+          🏆 Leaderboard
+        </a>
+        {% endif %}
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">{{ total_quizzes }}+</div>
+          <div class="stat-label">Quizzes</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">{{ total_users }}+</div>
+          <div class="stat-label">Players</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">{{ total_attempts }}+</div>
+          <div class="stat-label">Attempts</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-orb">
+      <div class="hero-orb-inner">🧠</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" style="padding-top: 3rem;">
+  <div class="container">
+    <div class="section-label">Browse by topic</div>
+    <div class="flex-between">
+      <h2 class="section-title">Quiz Categories</h2>
+      <a href="{% url 'quiz_list' %}" class="btn btn-ghost btn-sm">View All →</a>
+    </div>
+    <p class="section-sub">Pick a category and dive in — every quiz is timed, scored, and tracked.</p>
+
+    <div class="categories-grid">
+      {% for cat in categories %}
+      <a href="{% url 'quiz_list' %}?category={{ cat.id }}" class="card card-hover category-card">
+        <span class="cat-icon">{{ cat.icon }}</span>
+        <div class="cat-name">{{ cat.name }}</div>
+        <div class="cat-count">{{ cat.quiz_count }} quiz{{ cat.quiz_count|pluralize }}</div>
+      </a>
+      {% empty %}
+      <p class="text-muted">No categories yet. <a href="/admin/">Add via Admin →</a></p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED QUIZZES -->
+{% if featured_quizzes %}
+<section class="section">
+  <div class="container">
+    <div class="section-label">Handpicked for you</div>
+    <div class="flex-between">
+      <h2 class="section-title">Featured Quizzes</h2>
+      <a href="{% url 'quiz_list' %}" class="btn btn-ghost btn-sm">All Quizzes →</a>
+    </div>
+
+    <div class="quizzes-grid">
+      {% for quiz in featured_quizzes %}
+      <div class="card card-hover quiz-card">
+        <div class="quiz-card-header">
+          <span class="quiz-cat-badge">{{ quiz.category.icon }} {{ quiz.category.name }}</span>
+          <span class="difficulty-badge diff-{{ quiz.difficulty }}">{{ quiz.get_difficulty_display }}</span>
+        </div>
+        <h3>{{ quiz.title }}</h3>
+        <p>{{ quiz.description|truncatechars:100 }}</p>
+        <div class="quiz-meta">
+          <span>📝 {{ quiz.get_question_count }} Questions</span>
+          <span>⏱ {{ quiz.time_limit|floatformat:0 }}s</span>
+          <span>🎯 {{ quiz.pass_percentage }}% to pass</span>
+        </div>
+        <div class="quiz-card-footer">
+          <span style="font-size:0.78rem;color:var(--text-muted);">{{ quiz.get_attempt_count }} attempts</span>
+          <a href="{% url 'quiz_detail' quiz.id %}" class="btn btn-primary btn-sm">Take Quiz →</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- HOW IT WORKS -->
+<section class="section" style="border-top: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-label">Simple & fun</div>
+    <h2 class="section-title">How It Works</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:2.5rem;">
+      {% for step in "123"|make_list %}
+      <div class="card" style="text-align:center;padding:2rem;">
+        {% if forloop.counter == 1 %}
+        <div style="font-size:2.5rem;margin-bottom:1rem;">🔍</div>
+        <h3 style="font-size:1.1rem;margin-bottom:0.5rem;">Pick a Quiz</h3>
+        <p style="color:var(--text-secondary);font-size:0.88rem;">Browse categories and choose a quiz that interests you.</p>
+        {% elif forloop.counter == 2 %}
+        <div style="font-size:2.5rem;margin-bottom:1rem;">⚡</div>
+        <h3 style="font-size:1.1rem;margin-bottom:0.5rem;">Answer Questions</h3>
+        <p style="color:var(--text-secondary);font-size:0.88rem;">Beat the clock, pick your answers, and stay sharp.</p>
+        {% else %}
+        <div style="font-size:2.5rem;margin-bottom:1rem;">🏆</div>
+        <h3 style="font-size:1.1rem;margin-bottom:0.5rem;">See Your Score</h3>
+        <p style="color:var(--text-secondary);font-size:0.88rem;">Get instant feedback, earn your grade, and climb the leaderboard.</p>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+{% if not user.is_authenticated %}
+<section class="section" style="padding-top:2rem;">
+  <div class="container">
+    <div class="card" style="text-align:center;padding:4rem 2rem;background:linear-gradient(135deg,rgba(99,102,241,0.12),rgba(168,85,247,0.08));border-color:rgba(99,102,241,0.3);">
+      <div style="font-size:3rem;margin-bottom:1rem;">🎉</div>
+      <h2 style="font-size:2rem;margin-bottom:0.75rem;">Ready to prove your knowledge?</h2>
+      <p style="color:var(--text-secondary);max-width:480px;margin:0 auto 2rem;">Create a free account to save your scores, track progress, and compete on the global leaderboard.</p>
+      <a href="{% url 'register' %}" class="btn btn-primary btn-lg">Create Free Account →</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

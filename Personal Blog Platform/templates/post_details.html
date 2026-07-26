@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="post-index">
+    <h1 class="page-title">All posts</h1>
+    <ul class="post-list">
+        {% for p in Title %}
+            {% if p.recent %}
+                <li class="post-row is-new">
+                    <span class="post-title">{{ p.title }}</span>
+                    <span class="badge-new">New</span>
+                </li>
+            {% else %}
+                <li class="post-row">
+                    <span class="post-title">{{ p.title }}</span>
+                </li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+</section>
+
+{% endblock %}

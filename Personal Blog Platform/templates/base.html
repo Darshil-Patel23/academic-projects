@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ blog_title|default:"My Blog" }}{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/blog.css' %}">
+</head>
+<body>
+
+    <header class="site-header">
+        <a class="wordmark" href="/home">{{ blog_title|default:"My Blog" }}</a>
+        <nav class="site-nav">
+            <a href="/home">Home</a>
+            <a href="/post_detail">Posts</a>
+            <a href="/about">About</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p class="footer-tag">{{ tag_line }}</p>
+        <p class="footer-meta">&copy; {{ blog_title|default:"My Blog" }} &middot; {{ time }}</p>
+    </footer>
+
+</body>
+</html>

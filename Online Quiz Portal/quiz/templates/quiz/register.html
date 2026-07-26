@@ -1,0 +1,111 @@
+{% extends 'quiz/base.html' %}
+{% block title %}Sign Up — QuizMaster Pro{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <div class="auth-card" style="max-width:480px;">
+
+    <div class="auth-logo">
+      <div class="logo-icon">✨</div>
+      <h1>Create Account</h1>
+      <p>Join thousands of quiz enthusiasts today</p>
+    </div>
+
+    <form method="POST" action="{% url 'register' %}">
+      {% csrf_token %}
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <div class="form-group">
+          <label class="form-label" for="id_username">Username *</label>
+          <input
+            type="text"
+            name="username"
+            id="id_username"
+            class="form-input"
+            placeholder="e.g. quizwiz42"
+            value="{{ form.username.value|default:'' }}"
+            required autofocus
+          />
+          {% if form.username.errors %}
+          <div class="form-error">{{ form.username.errors|join:", " }}</div>
+          {% endif %}
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="id_first_name">First Name</label>
+          <input
+            type="text"
+            name="first_name"
+            id="id_first_name"
+            class="form-input"
+            placeholder="Optional"
+            value="{{ form.first_name.value|default:'' }}"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="id_email">Email Address *</label>
+        <input
+          type="email"
+          name="email"
+          id="id_email"
+          class="form-input"
+          placeholder="you@example.com"
+          value="{{ form.email.value|default:'' }}"
+          required
+        />
+        {% if form.email.errors %}
+        <div class="form-error">{{ form.email.errors|join:", " }}</div>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="id_password1">Password *</label>
+        <input
+          type="password"
+          name="password1"
+          id="id_password1"
+          class="form-input"
+          placeholder="Min. 8 characters"
+          required
+        />
+        {% if form.password1.errors %}
+        <div class="form-error">{{ form.password1.errors|join:", " }}</div>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="id_password2">Confirm Password *</label>
+        <input
+          type="password"
+          name="password2"
+          id="id_password2"
+          class="form-input"
+          placeholder="Repeat your password"
+          required
+        />
+        {% if form.password2.errors %}
+        <div class="form-error">{{ form.password2.errors|join:", " }}</div>
+        {% endif %}
+      </div>
+
+      {% if form.non_field_errors %}
+      <div class="alert alert-error" style="margin-bottom:1rem;">
+        {{ form.non_field_errors|join:", " }}
+      </div>
+      {% endif %}
+
+      <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top:0.5rem;">
+        🎉 Create My Account
+      </button>
+    </form>
+
+    <div class="auth-divider">— or —</div>
+
+    <div class="auth-footer">
+      Already have an account? <a href="{% url 'login' %}" style="color:var(--accent-1);font-weight:600;">Login →</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

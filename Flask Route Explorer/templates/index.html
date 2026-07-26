@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Live Time · Flask Route Explorer{% endblock %}
+{% block extra_head %}{{ moment.include_moment() }}{% endblock %}
+{% block content %}
+<div class="card">
+    <span class="chip">Flask-Moment</span>
+    <h1>Current Time</h1>
+    <p>{{ moment(time).format('LLLL') }}</p>
+    <p>Rendered on the server as UTC and localised in your browser by <code>moment.js</code>.</p>
+</div>
+{% endblock %}

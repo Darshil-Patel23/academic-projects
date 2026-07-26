@@ -1,0 +1,15 @@
+{
+  "name": "student-contact-manager",
+  "version": "1.0.0",
+  "description": "Student contact management system built with Express and MongoDB",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js"
+  },
+  "author": "Darshilkumar Patel",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongodb": "^3.7.4"
+  }
+}

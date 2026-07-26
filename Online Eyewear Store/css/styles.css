@@ -1,0 +1,184 @@
+/* ================================================================
+   Online Eyewear Store — "Golden Hour Boutique" theme
+   Ivory canvas · charcoal ink · amber-gold accent
+   Layered over Bootstrap 5 (structure untouched)
+   Author: Darshilkumar Patel
+   ================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap');
+
+:root {
+    --ivory: #faf6ef;
+    --cream: #f3ecdf;
+    --charcoal: #23201c;
+    --ink-soft: #6f675c;
+    --gold: #b98a2f;
+    --gold-deep: #97701f;
+    --line: #e6dcc9;
+}
+
+body {
+    font-family: "Jost", sans-serif;
+    background: var(--ivory);
+    color: var(--charcoal);
+}
+
+h1, h2, h3, h4, h5, .display-4, .card-title {
+    font-family: "Cormorant Garamond", serif;
+    letter-spacing: 0.01em;
+}
+
+/* ---------- Navbar (overrides bg-dark) ---------- */
+.navbar.bg-dark {
+    background: var(--charcoal) !important;
+    border-bottom: 3px solid var(--gold);
+    padding-block: 0.9rem;
+}
+.navbar-brand {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ivory) !important;
+}
+.navbar .nav-link {
+    color: #d8d2c6 !important;
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-inline: 0.35rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 2px solid transparent;
+    transition: 0.25s;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--ivory) !important;
+    border-bottom-color: var(--gold);
+}
+
+/* ---------- Hero / jumbotron ---------- */
+.jumbotron {
+    background:
+        linear-gradient(120deg, rgba(35, 32, 28, 0.02), rgba(185, 138, 47, 0.08)),
+        var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 4.2rem 2rem !important;
+}
+.display-4 {
+    font-weight: 600;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+}
+.lead { color: var(--ink-soft); font-size: 1.12rem; }
+
+/* ---------- Buttons ---------- */
+.btn {
+    border-radius: 0;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.7rem 1.6rem;
+    transition: 0.25s;
+}
+.btn-primary {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #fff;
+}
+.btn-primary:hover, .btn-primary:focus {
+    background: var(--gold-deep);
+    border-color: var(--gold-deep);
+    box-shadow: 0 10px 24px rgba(151, 112, 31, 0.35);
+}
+.btn-success {
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+}
+.btn-success:hover {
+    background: #000;
+    border-color: #000;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+/* ---------- Product cards ---------- */
+.card {
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: #fffdf9;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(35, 32, 28, 0.14);
+}
+.card-img-top {
+    height: 230px;
+    object-fit: cover;
+    filter: saturate(0.95);
+    transition: 0.4s;
+}
+.card:hover .card-img-top { filter: saturate(1.08); transform: scale(1.03); }
+.card-title { font-size: 1.35rem; font-weight: 600; }
+.card-text { color: var(--ink-soft); }
+.text-success { color: var(--gold-deep) !important; font-weight: 600; letter-spacing: 0.04em; }
+
+/* ---------- Forms (login / contact) ---------- */
+.form-control {
+    border-radius: 0;
+    border: 1px solid var(--line);
+    background: #fffdf9;
+    padding: 0.7rem 0.9rem;
+}
+.form-control:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 0.2rem rgba(185, 138, 47, 0.18);
+}
+.form-label { letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.75rem; color: var(--ink-soft); }
+
+/* ---------- Tables (cart) ---------- */
+.table { --bs-table-bg: transparent; border-color: var(--line); }
+.table thead th {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    border-bottom: 2px solid var(--gold);
+}
+
+/* ---------- Accordion (FAQ) ---------- */
+.accordion-item { border-color: var(--line); background: #fffdf9; }
+.accordion-button {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    background: transparent;
+    color: var(--charcoal);
+}
+.accordion-button:not(.collapsed) {
+    background: var(--cream);
+    color: var(--gold-deep);
+    box-shadow: inset 0 -1px 0 var(--line);
+}
+.accordion-button:focus { box-shadow: 0 0 0 0.2rem rgba(185, 138, 47, 0.18); }
+
+/* ---------- Footer ---------- */
+footer.bg-dark, .bg-dark.py-3 {
+    background: var(--charcoal) !important;
+    border-top: 3px solid var(--gold);
+}
+footer .text-white, .bg-dark .text-white { color: #d8d2c6 !important; letter-spacing: 0.06em; }
+
+/* ---------- Section rhythm ---------- */
+.container.my-5 { margin-block: 4rem !important; }
+h2.text-center { position: relative; margin-bottom: 2.6rem !important; }
+h2.text-center::after {
+    content: "";
+    display: block;
+    width: 64px; height: 3px;
+    background: var(--gold);
+    margin: 0.8rem auto 0;
+}

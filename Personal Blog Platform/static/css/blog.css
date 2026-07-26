@@ -1,0 +1,93 @@
+/* Personal Blog Platform — "Paper & Ink" editorial theme
+   Light, minimal, serif display · Author: Darshilkumar Patel */
+
+:root {
+    --paper: #faf7f2;
+    --ink: #1c1917;
+    --ink-soft: #57534e;
+    --line: #e7e0d6;
+    --accent: #c2410c;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: "Inter", system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.site-header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 2rem; padding: 2rem clamp(1.2rem, 6vw, 5rem) 1.6rem;
+    border-bottom: 1px solid var(--line);
+}
+.wordmark {
+    font-family: "Fraunces", serif;
+    font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em;
+}
+.site-nav { display: flex; gap: 1.6rem; font-size: 0.92rem; }
+.site-nav a { color: var(--ink-soft); padding-bottom: 2px; border-bottom: 1px solid transparent; transition: 0.2s; }
+.site-nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+
+.page { max-width: 44rem; margin: 0 auto; padding: 3.5rem 1.4rem 5rem; }
+
+.kicker {
+    text-transform: uppercase; letter-spacing: 0.22em;
+    font-size: 0.72rem; font-weight: 600; color: var(--accent);
+}
+.display {
+    font-family: "Fraunces", serif;
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    font-weight: 600; letter-spacing: -0.02em; line-height: 1.12;
+    margin: 0.8rem 0 1rem;
+}
+.lede { font-size: 1.12rem; color: var(--ink-soft); max-width: 36rem; }
+.link-arrow {
+    display: inline-block; margin-top: 1.8rem;
+    font-weight: 600; color: var(--accent);
+    border-bottom: 1px solid currentColor; padding-bottom: 2px;
+}
+.link-arrow:hover { opacity: 0.75; }
+
+.page-title {
+    font-family: "Fraunces", serif;
+    font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 600;
+    margin-bottom: 1.6rem;
+}
+
+.post-list { list-style: none; border-top: 1px solid var(--line); }
+.post-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 1.05rem 0.2rem; border-bottom: 1px solid var(--line);
+    transition: background 0.2s;
+}
+.post-row:hover { background: #f3eee6; }
+.post-title { font-size: 1.05rem; font-weight: 500; }
+.post-row.is-new .post-title { color: var(--accent); }
+.badge-new {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid var(--accent);
+    padding: 0.18rem 0.55rem; border-radius: 999px;
+}
+
+.meta-list { border-top: 1px solid var(--line); }
+.meta-row {
+    display: grid; grid-template-columns: 220px 1fr; gap: 1rem;
+    padding: 0.9rem 0.2rem; border-bottom: 1px solid var(--line);
+}
+.meta-row dt { color: var(--ink-soft); font-size: 0.9rem; }
+.meta-row dd { font-weight: 500; }
+@media (max-width: 560px) { .meta-row { grid-template-columns: 1fr; gap: 0.15rem; } }
+
+.site-footer {
+    border-top: 1px solid var(--line);
+    padding: 2rem clamp(1.2rem, 6vw, 5rem) 2.6rem;
+    color: var(--ink-soft); font-size: 0.9rem;
+}
+.footer-tag { font-family: "Fraunces", serif; font-style: italic; color: var(--ink); }
+.footer-meta { margin-top: 0.4rem; }

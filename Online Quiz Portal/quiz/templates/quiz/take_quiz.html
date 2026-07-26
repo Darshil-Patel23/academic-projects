@@ -1,0 +1,136 @@
+{% extends 'quiz/base.html' %}
+{% block title %}{{ quiz.title }} — QuizMaster Pro{% endblock %}
+
+{% block content %}
+<div class="container">
+  <form method="POST" id="quiz-form">
+    {% csrf_token %}
+    <input type="hidden" name="time_taken" id="time-taken" value="0" />
+
+    <!-- Sticky Header Bar -->
+    <div class="quiz-header-bar">
+      <div>
+        <div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;">Quiz</div>
+        <div style="font-size:0.95rem;font-weight:700;">{{ quiz.title }}</div>
+      </div>
+
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress-label">
+          Progress: <span class="progress-label-text">0 / {{ questions|length }}</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:2px;">Time</div>
+        <div class="quiz-timer" id="quiz-timer" data-seconds="{{ quiz.time_limit }}">
+          ⏱
+          {% with mins=quiz.time_limit|divisibleby:60 %}
+          {{ quiz.time_limit|floatformat:0 }}s
+          {% endwith %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="quiz-take-layout">
+
+      <!-- Questions Column -->
+      <div>
+        {% for question in questions %}
+        <div class="question-block {% if forloop.first %}active{% endif %}" id="q-{{ forloop.counter }}">
+          <div class="question-num">Question {{ forloop.counter }} of {{ questions|length }}</div>
+          <div class="question-text">{{ question.text }}</div>
+          <ul class="choices-list">
+            {% for choice in question.choices.all %}
+            <li class="choice-item">
+              <input
+                type="radio"
+                name="question_{{ question.id }}"
+                id="choice_{{ choice.id }}"
+                value="{{ choice.id }}"
+                class="choice-input"
+              />
+              <label for="choice_{{ choice.id }}" class="choice-label">
+                <span class="choice-marker">{{ forloop.counter|add:64|chr }}</span>
+                <span>{{ choice.text }}</span>
+              </label>
+            </li>
+            {% endfor %}
+          </ul>
+
+          <!-- Navigation Buttons (per question) -->
+          <div class="question-nav">
+            <button type="button" id="prev-btn" class="btn btn-outline" {% if forloop.first %}disabled{% endif %}>
+              ← Previous
+            </button>
+            <button type="button" id="next-btn" class="btn btn-primary" {% if forloop.last %}style="display:none"{% endif %}>
+              Next →
+            </button>
+            {% if forloop.last %}
+            <button type="submit" id="submit-btn" class="btn btn-success btn-submit">
+              ✅ Submit Quiz
+            </button>
+            {% else %}
+            <button type="submit" id="submit-btn" class="btn btn-success btn-submit" style="display:none;">
+              ✅ Submit Quiz
+            </button>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Sidebar -->
+      <div class="quiz-sidebar">
+        <div class="sidebar-card">
+          <h4>Question Navigator</h4>
+          <div class="question-dots">
+            {% for question in questions %}
+            <div class="q-dot {% if forloop.first %}current{% endif %}" data-index="{{ forloop.counter0 }}">
+              {{ forloop.counter }}
+            </div>
+            {% endfor %}
+          </div>
+          <div style="margin-top:1rem;display:flex;gap:0.75rem;flex-wrap:wrap;font-size:0.72rem;color:var(--text-muted);">
+            <span style="display:flex;align-items:center;gap:0.35rem;">
+              <span style="width:12px;height:12px;border-radius:3px;background:var(--accent-1);display:inline-block;"></span> Answered
+            </span>
+            <span style="display:flex;align-items:center;gap:0.35rem;">
+              <span style="width:12px;height:12px;border-radius:3px;border:1px solid var(--border);display:inline-block;"></span> Not answered
+            </span>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <h4>Quiz Info</h4>
+          <div style="display:flex;flex-direction:column;gap:0.6rem;font-size:0.85rem;">
+            <div style="display:flex;justify-content:space-between;">
+              <span style="color:var(--text-muted);">Category</span>
+              <span>{{ quiz.category.icon }} {{ quiz.category.name }}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;">
+              <span style="color:var(--text-muted);">Difficulty</span>
+              <span class="difficulty-badge diff-{{ quiz.difficulty }}">{{ quiz.get_difficulty_display }}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;">
+              <span style="color:var(--text-muted);">Questions</span>
+              <span>{{ questions|length }}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;">
+              <span style="color:var(--text-muted);">Pass Mark</span>
+              <span>{{ quiz.pass_percentage }}%</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="{% url 'quiz_detail' quiz.id %}" class="btn btn-outline btn-full" onclick="return confirm('Leave the quiz? Your progress will be lost.')">
+          ✕ Exit Quiz
+        </a>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Flask Route Explorer{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Flask Route Explorer — "Aurora Gradient" theme
+           Indigo → fuchsia gradients, floating white card
+           Author: Darshilkumar Patel */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            background:
+                radial-gradient(800px 500px at 12% -8%, rgba(217, 70, 239, 0.35), transparent 55%),
+                radial-gradient(900px 600px at 100% 30%, rgba(99, 102, 241, 0.4), transparent 60%),
+                linear-gradient(160deg, #eef2ff 0%, #faf5ff 55%, #fdf4ff 100%);
+            color: #1e1b4b;
+        }
+        .top {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 1rem;
+            padding: 1.3rem clamp(1.2rem, 5vw, 3.5rem);
+        }
+        .brand {
+            font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em;
+            background: linear-gradient(120deg, #6366f1, #a855f7, #d946ef);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            text-decoration: none;
+        }
+        nav { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+        nav a {
+            text-decoration: none; color: #4338ca; font-weight: 600; font-size: 0.88rem;
+            padding: 0.45rem 0.95rem; border-radius: 999px;
+            background: rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            transition: 0.2s;
+        }
+        nav a:hover {
+            background: linear-gradient(120deg, #6366f1, #a855f7);
+            color: #fff; border-color: transparent;
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.35);
+        }
+        main { flex: 1; display: grid; place-items: center; padding: 2.5rem 1.2rem 4rem; }
+        .card {
+            width: min(620px, 94vw);
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 26px;
+            padding: 3rem clamp(1.6rem, 5vw, 3rem);
+            box-shadow: 0 30px 70px rgba(76, 29, 149, 0.18);
+            text-align: center;
+        }
+        .card h1 {
+            font-size: clamp(1.8rem, 4.5vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em;
+            background: linear-gradient(120deg, #4f46e5, #9333ea, #c026d3);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .card p { margin-top: 0.9rem; font-size: 1.06rem; color: #4c4880; line-height: 1.7; }
+        .chip {
+            display: inline-block; margin-bottom: 1.1rem;
+            font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+            color: #7c3aed;
+            padding: 0.35rem 0.85rem; border-radius: 999px;
+            background: rgba(139, 92, 246, 0.12); border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        footer {
+            text-align: center; padding: 1.4rem;
+            font-size: 0.82rem; color: #6d28d9; opacity: 0.75;
+        }
+        code { background: rgba(99,102,241,0.12); padding: 0.1rem 0.4rem; border-radius: 6px; }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <div class="top">
+        <a class="brand" href="/">Flask Route Explorer</a>
+        <nav>
+            <a href="/">Index</a>
+            <a href="/home">Home</a>
+            <a href="/about">About</a>
+            <a href="/contact/Darshil">Contact</a>
+            <a href="/user/guest">User Redirect</a>
+            <a href="/time">Live Time</a>
+        </nav>
+    </div>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>Flask routing, dynamic URLs, redirects &amp; Flask-Moment — M.Sc. IT lab project</footer>
+</body>
+</html>

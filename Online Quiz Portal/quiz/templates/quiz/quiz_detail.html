@@ -1,0 +1,131 @@
+{% extends 'quiz/base.html' %}
+{% block title %}{{ quiz.title }} — QuizMaster Pro{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <!-- Hero -->
+  <div class="quiz-detail-hero">
+    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+      <a href="{% url 'quiz_list' %}" style="color:var(--text-muted);font-size:0.85rem;">← All Quizzes</a>
+      <span style="color:var(--border);">|</span>
+      <span class="quiz-cat-badge">{{ quiz.category.icon }} {{ quiz.category.name }}</span>
+      <span class="difficulty-badge diff-{{ quiz.difficulty }}">{{ quiz.get_difficulty_display }}</span>
+    </div>
+    <h1 style="font-size:2.2rem;margin-bottom:0.75rem;">{{ quiz.title }}</h1>
+    <p style="color:var(--text-secondary);font-size:1rem;max-width:620px;line-height:1.7;">{{ quiz.description }}</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 300px;gap:2.5rem;align-items:start;">
+
+    <!-- Left: Info + Attempts -->
+    <div>
+      <!-- Info Grid -->
+      <div class="quiz-info-grid">
+        <div class="info-box">
+          <div class="info-icon">📝</div>
+          <div class="info-value">{{ question_count }}</div>
+          <div class="info-label">Questions</div>
+        </div>
+        <div class="info-box">
+          <div class="info-icon">⏱</div>
+          <div class="info-value">{{ quiz.time_limit }}s</div>
+          <div class="info-label">Time Limit</div>
+        </div>
+        <div class="info-box">
+          <div class="info-icon">🎯</div>
+          <div class="info-value">{{ quiz.pass_percentage }}%</div>
+          <div class="info-label">Pass Mark</div>
+        </div>
+        <div class="info-box">
+          <div class="info-icon">👥</div>
+          <div class="info-value">{{ quiz.get_attempt_count }}</div>
+          <div class="info-label">Attempts</div>
+        </div>
+        {% if quiz.get_attempt_count > 0 %}
+        <div class="info-box">
+          <div class="info-icon">📊</div>
+          <div class="info-value">{{ quiz.get_avg_score }}%</div>
+          <div class="info-label">Avg Score</div>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Tips -->
+      <div class="card" style="margin-top:1.5rem;">
+        <h3 style="font-size:1rem;margin-bottom:1rem;">📌 Before You Start</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.6rem;">
+          <li style="font-size:0.88rem;color:var(--text-secondary);display:flex;gap:0.5rem;">
+            <span>⏰</span> You have <strong style="color:var(--text-primary);">{{ quiz.time_limit }} seconds</strong> to complete the quiz.
+          </li>
+          <li style="font-size:0.88rem;color:var(--text-secondary);display:flex;gap:0.5rem;">
+            <span>✅</span> You need <strong style="color:var(--text-primary);">{{ quiz.pass_percentage }}%</strong> or more to pass.
+          </li>
+          <li style="font-size:0.88rem;color:var(--text-secondary);display:flex;gap:0.5rem;">
+            <span>📖</span> Each question has one correct answer.
+          </li>
+          <li style="font-size:0.88rem;color:var(--text-secondary);display:flex;gap:0.5rem;">
+            <span>💡</span> After submission, you'll see explanations for each answer.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Previous Attempts -->
+      {% if user.is_authenticated and user_attempts %}
+      <div class="attempt-history">
+        <h3 style="font-size:1rem;margin-bottom:1rem;margin-top:1.5rem;">🕓 Your Previous Attempts</h3>
+        {% for attempt in user_attempts %}
+        <div class="attempt-row">
+          <div>
+            <div style="font-size:0.9rem;font-weight:600;">
+              {{ attempt.score }} / {{ attempt.total_questions }} correct
+            </div>
+            <div style="font-size:0.75rem;color:var(--text-muted);">
+              {{ attempt.completed_at|date:"M d, Y · H:i" }} · {{ attempt.format_time }}
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <span class="score-pill {% if attempt.passed %}score-pass{% else %}score-fail{% endif %}">
+              {{ attempt.score_percentage }}%
+            </span>
+            <span style="font-size:0.8rem;color:var(--text-muted);">Grade: {{ attempt.get_grade }}</span>
+            <a href="{% url 'quiz_result' attempt.id %}" class="btn btn-ghost btn-sm">View →</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Right: CTA Sidebar -->
+    <div style="position:sticky;top:90px;">
+      <div class="card" style="text-align:center;padding:2rem;">
+        <div style="font-size:3.5rem;margin-bottom:1rem;">{{ quiz.category.icon }}</div>
+        <h2 style="font-size:1.1rem;margin-bottom:0.5rem;">{{ quiz.title }}</h2>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1.5rem;">
+          {{ question_count }} Questions · {{ quiz.time_limit }}s
+        </p>
+
+        {% if user.is_authenticated %}
+        <a href="{% url 'take_quiz' quiz.id %}" class="btn btn-primary btn-full btn-lg btn-submit">
+          🚀 Start Quiz Now
+        </a>
+        {% if user_attempts %}
+        <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.75rem;">
+          You've taken this {{ user_attempts|length }} time{{ user_attempts|length|pluralize }}
+        </p>
+        {% endif %}
+        {% else %}
+        <a href="{% url 'login' %}?next={% url 'take_quiz' quiz.id %}" class="btn btn-primary btn-full btn-lg">
+          🔐 Login to Take Quiz
+        </a>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.75rem;">
+          Don't have an account? <a href="{% url 'register' %}">Sign up free →</a>
+        </p>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
